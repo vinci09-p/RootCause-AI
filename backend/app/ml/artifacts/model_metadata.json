@@ -1,0 +1,84 @@
+{
+  "model_version": "rf-if-v1.0.0",
+  "trained_at": "2026-12-04T18:02:50.175589+00:00",
+  "dataset_note": "Evaluated on a held-out 20% split of reproducible synthetic telemetry. Synthetic-data metrics validate separation across simulated incident profiles and do not prove real-world production accuracy.",
+  "root_cause_classifier": {
+    "algorithm": "RandomForestClassifier",
+    "n_estimators": 100,
+    "max_depth": 12,
+    "classes": [
+      "Memory Leak",
+      "CPU Overload",
+      "Database Failure",
+      "Network Latency",
+      "Disk I/O Bottleneck",
+      "Application Error"
+    ],
+    "features": [
+      "cpu_utilization",
+      "memory_utilization",
+      "disk_utilization",
+      "network_latency",
+      "error_rate",
+      "response_time",
+      "service_availability",
+      "database_connections",
+      "request_rate"
+    ],
+    "train_samples": 1920,
+    "test_samples": 480,
+    "synthetic_test_accuracy": 1.0,
+    "synthetic_macro_f1": 1.0,
+    "feature_importances": {
+      "cpu_utilization": 0.097,
+      "memory_utilization": 0.1087,
+      "disk_utilization": 0.1736,
+      "network_latency": 0.1742,
+      "error_rate": 0.1064,
+      "response_time": 0.0379,
+      "service_availability": 0.0306,
+      "database_connections": 0.1695,
+      "request_rate": 0.1021
+    },
+    "per_class_f1": {
+      "Memory Leak": 1.0,
+      "CPU Overload": 1.0,
+      "Database Failure": 1.0,
+      "Network Latency": 1.0,
+      "Disk I/O Bottleneck": 1.0,
+      "Application Error": 1.0
+    }
+  },
+  "anomaly_detector": {
+    "algorithm": "IsolationForest",
+    "n_estimators": 100,
+    "contamination": 0.05,
+    "features": [
+      "cpu_utilization",
+      "memory_utilization",
+      "disk_utilization",
+      "network_latency",
+      "error_rate",
+      "response_time"
+    ],
+    "baseline_train_samples": 960,
+    "baseline_val_inlier_rate": 0.9417,
+    "synthetic_incident_anomaly_rate": 1.0,
+    "baseline_means": {
+      "cpu_utilization": 37.939,
+      "memory_utilization": 46.005,
+      "disk_utilization": 41.85,
+      "network_latency": 28.198,
+      "error_rate": 0.643,
+      "response_time": 149.61
+    },
+    "baseline_stds": {
+      "cpu_utilization": 10.326,
+      "memory_utilization": 9.95,
+      "disk_utilization": 10.834,
+      "network_latency": 9.981,
+      "error_rate": 0.45,
+      "response_time": 44.088
+    }
+  }
+}

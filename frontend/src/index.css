@@ -1,0 +1,47 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: #101116;
+    color: #f5f6fa;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  ::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #151720;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #262a38;
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #363c50;
+  }
+}
+
+@layer components {
+  .surface-card {
+    @apply rounded-xl border border-[#262A38] bg-[#1A1D27] shadow-[0_1px_3px_rgba(0,0,0,0.35)];
+  }
+
+  .surface-panel {
+    @apply rounded-lg border border-[#262A38] bg-[#202431];
+  }
+
+  .input-field {
+    @apply w-full rounded-lg border border-[#2A2F40] bg-[#151720] px-3 py-2 text-sm text-[#F5F6FA] placeholder:text-[#969BAA]/60 transition-colors focus:border-[#5865F2] focus:outline-none focus:ring-1 focus:ring-[#5865F2]/40 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+}
